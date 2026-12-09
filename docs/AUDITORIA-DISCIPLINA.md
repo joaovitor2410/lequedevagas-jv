@@ -1,6 +1,6 @@
 # Auditoria da disciplina · 24/11/2026
 
-**Atualização de 08/12/2026:** a revisão desta página abaixo é histórica. O endereço atual é [lequedevagas-jv.vercel.app](https://lequedevagas-jv.vercel.app/). O erro de autenticação `MissingSecret` foi corrigido na Vercel com configuração de `AUTH_SECRET` e redeploy; o login da Ana foi confirmado no Chrome. A [validação atual](VALIDACAO.md) registra os testes e correções posteriores; a recuperação do domínio antigo deixou de ser uma pendência.
+**Atualização de 09/12/2026:** a revisão desta página abaixo é histórica. O endereço atual é [lequedevagas-jv.vercel.app](https://lequedevagas-jv.vercel.app/). O erro de autenticação `MissingSecret` foi corrigido com configuração de `AUTH_SECRET`. As correções de perfil, responsividade e documentação foram enviadas à main, com deploy automático Ready e CI aprovado; o CRUD publicado passou nas 14 verificações. A [validação atual](VALIDACAO.md) registra os resultados posteriores; a recuperação do domínio antigo deixou de ser uma pendência.
 
 Fonte de escopo: [página da disciplina](https://aulas.umlequedetecnologia.com.br/cursos/introducao-nextjs), [briefing e rubrica atuais](https://aulas.umlequedetecnologia.com.br/material/introducao-nextjs/projeto/brief.html), [manual da API](https://aulas.umlequedetecnologia.com.br/material/introducao-nextjs/projeto/api.html) e [OpenAPI](https://aulas.umlequedetecnologia.com.br/api/leque-de-vagas/openapi.json).
 

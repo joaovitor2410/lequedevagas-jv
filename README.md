@@ -21,7 +21,7 @@ A divisão acima é a informada pela dupla. Cada integrante precisa registrar as
 
 ## Rodar na sua máquina
 
-Node **22.18+**, recomendado Node **24** (`.nvmrc`), npm e acesso à internet.
+Node **24.x** (`.nvmrc`), npm e acesso à internet. A mesma versão principal é usada no desenvolvimento, no CI e na Vercel.
 
 ```bash
 npm ci

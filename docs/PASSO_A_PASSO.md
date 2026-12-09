@@ -11,7 +11,7 @@ npm run configurar
 npm run dev
 ```
 
-Use Node 22.18+, recomendado 24. Abra a URL indicada pelo terminal, normalmente <http://localhost:3000>. O arquivo `.env.local` recebe um segredo aleatório e fica fora do Git. Todas as pessoas devem manter `EQUIPE = "jv-e-abraao"` em `lib/configuracao.ts`.
+Use Node 24.x. Abra a URL indicada pelo terminal, normalmente <http://localhost:3000>. O arquivo `.env.local` recebe um segredo aleatório e fica fora do Git. Todas as pessoas devem manter `EQUIPE = "jv-e-abraao"` em `lib/configuracao.ts`.
 
 ## 2. Explorar sem conta
 
@@ -111,7 +111,7 @@ O site atual é <https://lequedevagas-jv.vercel.app/>. Em 08/12/2026, os logs co
 7. Execute `npm run verificar:site`. Os três endpoints de autenticação precisam responder 200.
 8. Execute `npm run verificar:site -- --crud`. O teste cria dados descartáveis e os remove. Depois repita as provas de teclado, filtros, confirmação de exclusão e celular no navegador.
 
-A correção foi feita pelo Chrome na conta proprietária do projeto. O deployment [o1GTb33khWgdtrqqdd7mPYsxf8ei](https://vercel.com/idea-flow-ia/lequedevagas-jv/o1GTb33khWgdtrqqdd7mPYsxf8ei) ficou Ready em Production, com o domínio principal associado e fonte na `main`, commit `44b6ed9`. O segredo foi gerado aleatoriamente e salvo somente na Vercel. As alterações locais de código desta revisão não participaram desse redeploy e ainda precisam ser publicadas.
+A configuração inicial do segredo foi feita pelo Chrome na conta proprietária do projeto. Em 09/12/2026, o push do commit `ef47458` disparou automaticamente o deployment [3fVNDWBFWjhz63xpqgNfRPQNLFt7](https://vercel.com/idea-flow-ia/lequedevagas-jv/3fVNDWBFWjhz63xpqgNfRPQNLFt7), confirmado como Ready / Production / Current. O workflow passou e o ensaio completo no domínio público aprovou 14 verificações sem falhas. O segredo permanece somente nos ambientes privados. O registro atualizado fica em [VALIDACAO.md](VALIDACAO.md).
 
 ## 9. GitHub e evidências por frente
 

@@ -1,8 +1,8 @@
 # Validação do Leque de Vagas
 
-## Revisão para publicação · 09/12/2026
+## Publicação e validação · 09/12/2026
 
-O usuário autorizou concluir as correções e enviá-las à `main`, com publicação na Vercel. Foram mantidos a API da equipe e os registros existentes. As falhas do reteste de 08/12 estão preservadas abaixo como histórico.
+As correções foram enviadas à `main` e publicadas automaticamente na Vercel. Foram mantidos a API da equipe e os registros existentes. As falhas do reteste de 08/12 estão preservadas abaixo como histórico; o resultado atual é este registro de 09/12.
 
 - Corrigidos o link principal do README, o envio HTML do perfil, a leitura atual do perfil e a quebra de textos longos no celular.
 - Incluídos atalho para o conteúdo, proteção de ambiente, script de teste do site e workflow de verificação.
@@ -10,7 +10,23 @@ O usuário autorizou concluir as correções e enviá-las à `main`, com publica
 - Lint, TypeScript, **39 testes** e build de produção (**30 páginas**, Next.js 16.4.6) aprovados. `git diff --check` e revisão dos arquivos publicáveis sem segredo local/chave privada passaram; somente `.env.example` entra no Git.
 - No build local, `npm run verificar:site -- http://127.0.0.1:3100 --crud` aprovou **14 verificações sem falhas**, incluindo o envio HTML do perfil que travava. A candidata e as duas vagas criadas para esse ensaio foram removidas.
 
-A confirmação do deployment e do CRUD no domínio publicado será registrada depois do push. A participação individual e a revisão das decisões com as palavras dos integrantes continuam dependendo da equipe.
+O commit [`ef47458`](https://github.com/joaovitor2410/lequedevagas-jv/commit/ef474587161b3cf289dbc89b29ea43c2653a4338) disparou o deployment [3fVNDWBFWjhz63xpqgNfRPQNLFt7](https://vercel.com/idea-flow-ia/lequedevagas-jv/3fVNDWBFWjhz63xpqgNfRPQNLFt7), confirmado no Chrome como **Ready / Production / Current**, com o domínio `lequedevagas-jv.vercel.app` associado. O [GitHub Actions da main](https://github.com/joaovitor2410/lequedevagas-jv/actions/runs/48293201656) concluiu com sucesso, usando checkout e instalação limpa.
+
+### Resultado no site publicado
+
+- `npm run verificar:site -- https://lequedevagas-jv.vercel.app --crud`: **14 verificações aprovadas; zero falhas**. Páginas públicas, proteção de visitantes, autenticação, cadastro candidata, publicação, edição, arquivamento, desarquivamento, candidatura, desistência, perfil, exclusão da própria conta, logout e recusas de autorização passaram.
+- O envio HTML do perfil da Aurora Tech respondeu com **“Perfil salvo.”**, sem o timeout anterior. A gravação reenviou os valores existentes.
+- As tentativas de editar/apagar vaga alheia, arquivar com id de outra autora, publicar/candidatar com papel inadequado e desistir da candidatura de outra pessoa foram recusadas pelas ações. Identidades injetadas no cadastro, vaga, candidatura e exclusão de conta foram ignoradas em favor da sessão.
+- A candidata e as duas vagas criadas no ensaio foram removidas; as candidaturas temporárias também. O catálogo voltou às **12 vagas**.
+- No Chrome, Ana entrou novamente e o perfil exibiu **“Perfil salvo.”** com JavaScript. A descrição sem espaços da DEV FRONT, recolhida e expandida, passou a quebrar linha dentro da largura de **390 px**, sem o vazamento anterior.
+
+No acabamento, foi acrescentado `app/icon.svg` pela convenção de metadados do Next.js para eliminar a requisição de ícone ausente. `engines.node` foi fixado em **24.x**, alinhado com `.nvmrc` e CI, evitando atualização automática para uma nova versão principal na Vercel. Lint, TypeScript e os 39 testes passaram novamente; o build final gerou **31 páginas/rotas**, incluindo o ícone estático.
+
+### Limites e participação da equipe
+
+As falhas técnicas reproduzidas no reteste anterior receberam correção e o CRUD publicado passou. A revisão visual não equivale a uma auditoria completa de acessibilidade: relatório axe, todos os estados de indisponibilidade no navegador e revisão exaustiva de teclado/tema claro não foram executados. Falhas técnicas e preservação de estado têm cobertura nos testes automatizados.
+
+A participação individual e a revisão das decisões com as palavras dos integrantes continuam dependendo da equipe. Não foi identificado commit de Abraao no histórico consultado; nenhum commit foi criado ou reatribuído em seu nome.
 
 ## Registro dos testes de 08/12/2026
 
@@ -58,7 +74,7 @@ As duas vagas do ensaio HTTP principal, as duas vagas da prova visual do DevTool
 
 O clone da main teve **36 testes aprovados**. Na revisão local, **39 testes**, lint e TypeScript passaram. A diferença é composta pelas alterações locais ainda não enviadas. Esta rodada registrou os resultados; não fez push nem novo deployment.
 
-## Resultado atual
+## Resultado local registrado em 08/12/2026
 
 | Verificação | Resultado em 08/12/2026 |
 | --- | --- |
@@ -143,7 +159,9 @@ Validação posterior: login de Ana no Chrome abriu o painel da Aurora Tech, a r
 - Ampliado o `.gitignore` para todos os arquivos `.env*`, preservando somente o exemplo.
 - Adicionados atalho para o conteúdo e quebra de textos longos no celular.
 
-## O que falta para concluir a entrega
+## Pendências registradas em 08/12/2026
+
+As pendências técnicas de publicação, perfil, texto longo e dependências desta lista foram tratadas na revisão de 09/12 acima. A lista abaixo preserva o diagnóstico anterior.
 
 1. Publicar as alterações locais, incluindo o link correto do README, a correção do formulário do perfil e a quebra de textos longos. Repetir `npm run verificar:site -- --crud` para conferir o envio HTML que falhou nesta rodada. A autenticação de produção já foi corrigida.
 2. Atualizar as dependências de desenvolvimento afetadas pela auditoria e repetir os checks pertinentes. Não foi aplicada correção de dependências durante esta rodada de testes.
