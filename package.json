@@ -12,6 +12,7 @@
     "lint": "eslint . --max-warnings=0",
     "test": "node --import tsx --experimental-test-module-mocks --test tests/*.test.ts",
     "verificar:api": "node scripts/verificar-api.mjs",
+    "verificar:site": "node scripts/verificar-site.mjs",
     "dados:importar": "node scripts/importar-dados.mjs"
   },
   "dependencies": {

@@ -47,6 +47,19 @@ test("identificadores são codificados e autorização consulta vaga sem cache",
   await buscarVaga("a/b", true);
 });
 
+test("edição de empresa lê o perfil atual sem reutilizar o cache público", async () => {
+  responder(200, { slug: "a/b", nome: "Perfil atual" }, (url, opcoes) => {
+    assert.equal(url, `${API}/empresas/a%2Fb`);
+    assert.equal(opcoes.cache, "no-store");
+    assert.equal(opcoes.next, undefined);
+  });
+  assert.equal((await buscarEmpresa("a/b", true))?.nome, "Perfil atual");
+  responder(200, {}, (_url, opcoes) => {
+    assert.deepEqual(opcoes.next, { revalidate: 60, tags: ["empresas"] });
+  });
+  await buscarEmpresa("aurora-tech");
+});
+
 test("publicação preserva os erros de campo da API e recebe id do servidor", async () => {
   const entrada = { titulo: "Nova vaga", empresaSlug: "aurora-tech", area: "Front-end", senioridade: "Júnior", local: "Remoto", aceitaIniciante: true, descricao: "Descrição da vaga" };
   responder(422, { erro: "Há campos para corrigir.", campos: { titulo: "Muito longo" } });

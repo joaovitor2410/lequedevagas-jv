@@ -5,6 +5,7 @@ import { buscarEmpresa } from "@/lib/api";
 import { podeEditarEmpresa } from "@/lib/permissoes";
 import { usuarioAtual } from "@/lib/sessao";
 import FormularioDaEmpresa from "./formulario";
+import { salvarEmpresa } from "./acoes";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -19,7 +20,8 @@ export const metadata: Metadata = { title: "Editar perfil · Leque de Vagas" };
  */
 export default async function EditarEmpresa({ params }: Props) {
   const { slug } = await params;
-  const [empresa, quem] = await Promise.all([buscarEmpresa(slug), usuarioAtual()]);
+  // O formulário precisa do perfil atual, inclusive na resposta do salvamento.
+  const [empresa, quem] = await Promise.all([buscarEmpresa(slug, true), usuarioAtual()]);
 
   if (!empresa) notFound();
 
@@ -39,7 +41,7 @@ export default async function EditarEmpresa({ params }: Props) {
   return (
     <section>
       <h1>Editar {empresa.nome}</h1>
-      <FormularioDaEmpresa empresa={empresa} />
+      <FormularioDaEmpresa empresa={empresa} acao={salvarEmpresa.bind(null, empresa.slug)} />
       <p>
         <Link href={`/empresas/${empresa.slug}`}>Ver o perfil público</Link>
         {" · "}

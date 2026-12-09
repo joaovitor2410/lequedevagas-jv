@@ -1,18 +1,17 @@
 "use client";
 
 import { useActionState } from "react";
-import { salvarEmpresa } from "./acoes";
 import BotaoDeEnviar from "@/components/BotaoDeEnviar";
 import Campo from "@/components/ui/Campo";
 import AreaDeTexto from "@/components/ui/AreaDeTexto";
 import { ESTADO_INICIAL } from "@/lib/tipos";
-import type { Empresa } from "@/lib/tipos";
+import type { Empresa, Estado } from "@/lib/tipos";
 
-export default function FormularioDaEmpresa({ empresa }: { empresa: Empresa }) {
-  // .bind prende o slug como PRIMEIRO argumento da ação. Ele viaja junto,
-  // mas não como campo do formulário — não dá para trocá-lo pelo HTML.
-  const acaoComSlug = salvarEmpresa.bind(null, empresa.slug);
-  const [estado, acaoDoForm, pendente] = useActionState(acaoComSlug, ESTADO_INICIAL);
+export default function FormularioDaEmpresa({ empresa, acao }: {
+  empresa: Empresa;
+  acao: (estadoAnterior: Estado, dados: FormData) => Promise<Estado>;
+}) {
+  const [estado, acaoDoForm, pendente] = useActionState(acao, ESTADO_INICIAL);
   const { valores, erros } = estado;
 
   return (

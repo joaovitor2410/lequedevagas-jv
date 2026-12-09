@@ -98,20 +98,20 @@ npm run dados:importar
 
 A execução com `--confirmar-substituicao` **substitui vagas remotas**. Revise os arquivos e combine com a equipe antes de usar. Os slugs precisam existir, e os limites constam no [manual da API](https://aulas.umlequedetecnologia.com.br/material/introducao-nextjs/projeto/api.html). A importação não foi executada nesta revisão.
 
-## 8. Recuperar o endereço na Vercel
+## 8. Conferir a publicação e a autenticação na Vercel
 
-O domínio informado, <https://lequevagas.vercel.app/>, respondeu `404` com `DEPLOYMENT_NOT_FOUND` em 24/11/2026. O erro é da Vercel, antes da aplicação. A conta precisa ser consultada para localizar o projeto e conferir o domínio; não é possível determinar a causa só pela resposta pública.
+O site atual é <https://lequedevagas-jv.vercel.app/>. Em 08/12/2026, os logs confirmaram `MissingSecret`. Foi adicionado `AUTH_SECRET` como Secret no ambiente Production, seguido de redeploy. O login da Ana abriu o painel no Chrome e permaneceu válido após recarregar. A sequência abaixo serve para conferir a configuração e diagnosticar novas falhas.
 
-1. Abra a conta/equipe da Vercel que hospedava o projeto ou conecte a integração Vercel solicitada durante a revisão.
-2. Localize o projeto conectado a `joaovitor2410/lequedevagas-jv`. Em **Deployments**, confira se há deployment **Ready** e abra sua URL direta.
-3. Em **Settings → Domains**, confira se `lequevagas.vercel.app` está associado ao projeto correto. Se a associação foi perdida, atribua o domínio ao deployment de produção do projeto. Se estiver em outra conta, use a conta proprietária.
-4. Se o projeto foi removido, importe o repositório correto e verifique a disponibilidade do nome. O endereço exato depende da disponibilidade na conta; não há garantia de recuperar um nome ocupado por terceiro.
-5. Framework **Next.js**, instalação `npm ci`, build `npm run build`, Node **24.x**. No repositório atual o `package.json` fica na raiz: mantenha **Root Directory** na raiz.
-6. Configure **AUTH_SECRET** com um segredo próprio de produção em **Settings → Environment Variables**. Não envie o segredo no chat ou no Git. Não é necessário banco local. Na Vercel, o Auth.js reconhece o ambiente; `AUTH_TRUST_HOST` é para localhost.
-7. Se o segredo foi alterado, faça **Redeploy**. Se o deployment falhar, abra seus logs e corrija a primeira falha.
-8. Abra a URL de produção e repita as provas das duas contas de empresa e da candidata. Confirme filtros, dados compartilhados e autoria das operações.
+1. Na equipe proprietária da Vercel, abra o projeto `lequedevagas-jv`, conectado a `joaovitor2410/lequedevagas-jv`.
+2. Abra os logs de execução de uma chamada a `/api/auth/session`. Procure a primeira falha do Auth.js, como `MissingSecret` ou `UntrustedHost`; não deduza a causa só da mensagem pública.
+3. Em **Settings → Environment Variables**, confira **AUTH_SECRET** no ambiente **Production** e também **Preview**, se houver previews. Gere um valor aleatório próprio de produção, sem reutilizar exemplos ou enviá-lo no chat/Git. A configuração agora recusa builds da Vercel sem essa variável.
+4. Confira se eventuais `AUTH_URL`/`NEXTAUTH_URL` correspondem ao endereço atual. A Vercel permite detecção automática; não copie URLs antigas de localhost.
+5. Framework **Next.js**, instalação `npm ci`, build `npm run build`, Node **24.x**, **Root Directory** na raiz e branch de produção **main**.
+6. Faça **Redeploy** depois de corrigir as variáveis. Alterar a configuração não muda o ambiente de um deployment que já está pronto.
+7. Execute `npm run verificar:site`. Os três endpoints de autenticação precisam responder 200.
+8. Execute `npm run verificar:site -- --crud`. O teste cria dados descartáveis e os remove. Depois repita as provas de teclado, filtros, confirmação de exclusão e celular no navegador.
 
-A integração da Vercel não estava conectada no momento deste registro. Nenhuma configuração de conta/domínio nem publicação foi alterada localmente.
+A correção foi feita pelo Chrome na conta proprietária do projeto. O deployment [o1GTb33khWgdtrqqdd7mPYsxf8ei](https://vercel.com/idea-flow-ia/lequedevagas-jv/o1GTb33khWgdtrqqdd7mPYsxf8ei) ficou Ready em Production, com o domínio principal associado e fonte na `main`, commit `44b6ed9`. O segredo foi gerado aleatoriamente e salvo somente na Vercel. As alterações locais de código desta revisão não participaram desse redeploy e ainda precisam ser publicadas.
 
 ## 9. GitHub e evidências por frente
 

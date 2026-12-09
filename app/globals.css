@@ -64,6 +64,11 @@
     margin-block: --spacing(3);
   }
 
+  /* Títulos, descrições e endereços longos também precisam caber no celular. */
+  main {
+    overflow-wrap: anywhere;
+  }
+
   /* Link no meio do texto precisa de mais do que cor para ser link. */
   main a {
     text-decoration: underline;

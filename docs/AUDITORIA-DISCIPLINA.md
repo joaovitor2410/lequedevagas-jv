@@ -1,5 +1,7 @@
 # Auditoria da disciplina · 24/11/2026
 
+**Atualização de 08/12/2026:** a revisão desta página abaixo é histórica. O endereço atual é [lequedevagas-jv.vercel.app](https://lequedevagas-jv.vercel.app/). O erro de autenticação `MissingSecret` foi corrigido na Vercel com configuração de `AUTH_SECRET` e redeploy; o login da Ana foi confirmado no Chrome. A [validação atual](VALIDACAO.md) registra os testes e correções posteriores; a recuperação do domínio antigo deixou de ser uma pendência.
+
 Fonte de escopo: [página da disciplina](https://aulas.umlequedetecnologia.com.br/cursos/introducao-nextjs), [briefing e rubrica atuais](https://aulas.umlequedetecnologia.com.br/material/introducao-nextjs/projeto/brief.html), [manual da API](https://aulas.umlequedetecnologia.com.br/material/introducao-nextjs/projeto/api.html) e [OpenAPI](https://aulas.umlequedetecnologia.com.br/api/leque-de-vagas/openapi.json).
 
 Foram lidos os desafios das aulas 01 a 11 e consultados os materiais de implementação vinculados, com atenção especial aos cards e desafios 09, 10 e 11. A aula 11 está marcada para **25/11**, mas seu material já é público. A aula 12 consta como reposição e fechamento, sem atividade publicada. Nenhum conteúdo privado foi necessário.

@@ -2,7 +2,7 @@
 
 Mural de vagas de entrada em tecnologia. Empresas publicam oportunidades; candidatas filtram, se candidatam e acompanham suas candidaturas. Projeto da disciplina [Introdução ao Next.js · NickDev, 2026.2](https://aulas.umlequedetecnologia.com.br/cursos/introducao-nextjs), atualizado conforme os materiais publicados das aulas 01 a 11.
 
-- **Endereço informado pela equipe:** [lequevagas.vercel.app](https://lequevagas.vercel.app/). Em 24/11/2026 respondeu `404 · DEPLOYMENT_NOT_FOUND`; a publicação precisa ser recuperada antes da entrega.
+- **Site:** [lequedevagas-jv.vercel.app](https://lequedevagas-jv.vercel.app/) · [entrar](https://lequedevagas-jv.vercel.app/entrar). A autenticação usa `AUTH_SECRET` configurado na Vercel. Resultados dos testes e da publicação em [validação](docs/VALIDACAO.md).
 - **Dados compartilhados:** equipe `jv-e-abraao`, definida em `lib/configuracao.ts`. [Catálogo na API](https://aulas.umlequedetecnologia.com.br/api/leque-de-vagas/equipe/jv-e-abraao/vagas) · [Documentação interativa](https://aulas.umlequedetecnologia.com.br/api/leque-de-vagas/docs).
 - **Requisitos e pendências:** [auditoria da disciplina](docs/AUDITORIA-DISCIPLINA.md) · [validação desta revisão](docs/VALIDACAO.md) · [execução e publicação](docs/PASSO_A_PASSO.md).
 
@@ -17,7 +17,7 @@ Divisão informada pelos integrantes nesta revisão:
 | Abraao Nerys | 3 · Conta e candidatura | Login, cadastro, sessão, candidatura e exclusão da própria conta |
 | Abraao Nerys | 4 · Busca e números | Mural, filtros na URL, contagens, arquivamento e desistência |
 
-O briefing prevê quatro integrantes, um por frente, e descreve uma exceção para três. A divisão em dupla acima registra a situação real; a combinação dessa exceção com a disciplina ainda precisa ser confirmada pela equipe.
+A divisão acima é a informada pela dupla. Cada integrante precisa registrar as próprias contribuições com seu usuário do GitHub e revisar as decisões abaixo com as próprias palavras antes da defesa. O histórico não deve atribuir trabalho a quem não o realizou.
 
 ## Rodar na sua máquina
 
@@ -76,8 +76,9 @@ Problemas encontrados e corrigidos nesta revisão:
 - O checkbox podia perder o valor após uma recusa do formulário no React 19. A chave do formulário acompanha os valores devolvidos pela ação, preservando também as habilidades da candidatura.
 - Qualquer erro do Auth.js era apresentado como senha incorreta. Somente `CredentialsSignin` recebe essa mensagem; indisponibilidade continua chegando à tela de erro.
 - O botão de copiar confirmava antes de a cópia terminar. Agora espera a operação e apresenta uma orientação quando o navegador a recusa.
-- O npm apontou vulnerabilidades em Next.js e dependências transitivas. O lockfile foi atualizado com correções compatíveis; a versão instalada é Next.js 16.4.6 e a auditoria terminou sem vulnerabilidades.
-- O domínio informado responde `DEPLOYMENT_NOT_FOUND`. Esse problema é da associação/publicação na Vercel e não foi corrigido por mudanças locais de código.
+- O envio HTML do perfil podia ficar pendente depois de a API salvar. A ação passou a receber o slug vinculado na página de servidor, como na edição de vaga, e o formulário lê o perfil sem cache. A resposta de sucesso foi conferida por HTTP.
+- O npm apontou vulnerabilidades em Next.js e dependências transitivas. O lockfile foi atualizado com correções compatíveis; a versão instalada é Next.js 16.4.6. Em 09/12/2026, cross-spawn foi atualizado para 7.1.2 e minimatch para 11.0.12; a auditoria terminou sem vulnerabilidades.
+- O README apontava para um domínio antigo. No domínio atual, os logs mostraram `MissingSecret`: faltava `AUTH_SECRET` em Production. O segredo foi configurado na Vercel e aplicado por redeploy; o login da Ana foi confirmado no Chrome. A configuração local de build também passou a exigir essa variável na Vercel.
 
 ## O design do projeto
 
@@ -96,7 +97,7 @@ Tailwind 4 configurado em `app/globals.css`, com tokens semânticos. `Botao`, `C
 | `erro` | Erros e ações destrutivas | `#be123c` | `#fda4af` |
 | `foco` | Anel de foco | `#6d28d9` | `#a78bfa` |
 
-A revisão atual não produziu novos prints nem mediu o axe no navegador. As provas visuais por frente continuam na lista de evidências da [auditoria](docs/AUDITORIA-DISCIPLINA.md).
+O código inclui um atalho de teclado para o conteúdo e quebra de textos longos no celular. Os testes no Chrome conferiram busca, filtros e recarga, validação de formulários, abas por teclado, 404, mural a 390 px e fluxos de empresa e candidata. Os resultados e os limites da revisão de acessibilidade estão na [validação](docs/VALIDACAO.md).
 
 ## Rotas
 
@@ -135,12 +136,25 @@ npm start
 
 Os testes usam respostas HTTP simuladas e não gravam na API. O comando `verificar:api` faz apenas GETs. O build depende da API real para pré-gerar os detalhes. Os mocks de módulos dos testes usam a opção experimental do Node; ela não participa da aplicação.
 
-A defesa deve acontecer no link publicado. O [passo a passo](docs/PASSO_A_PASSO.md) inclui a matriz de papéis, os três estados dos formulários e a recuperação do domínio da Vercel.
+A verificação do site usa HTTP, formulários reais e cookies de sessão:
+
+```bash
+npm run verificar:site
+# Com o build local iniciado em outra janela:
+npm run verificar:site -- http://localhost:3000 --crud
+# No site publicado, com autenticação configurada:
+npm run verificar:site -- https://lequedevagas-jv.vercel.app --crud
+```
+
+Sem `--crud`, faz apenas leituras. Com `--crud`, cria uma candidata e duas vagas temporárias, testa as ações com outra sessão e ids adulterados, e remove os registros criados, inclusive se uma verificação falhar. Salva o perfil da Aurora Tech com os mesmos valores, sem mudar o conteúdo. Não testa o diálogo de confirmação, a execução de JavaScript, os filtros no navegador ou a aparência das telas. O teste interrompe as escritas quando a autenticação não está configurada.
+
+O workflow [verificar.yml](.github/workflows/verificar.yml) executa instalação, lint, TypeScript, testes e build em pushes na `main` e em pull requests. Ele gera um segredo descartável para o job; o segredo de produção permanece na Vercel. A branch de produção é `main`. A validação registra o commit publicado e o resultado do deploy, separadamente dos testes locais.
+
+A defesa deve acontecer no link publicado. O [passo a passo](docs/PASSO_A_PASSO.md) inclui a matriz de papéis, os três estados dos formulários e a configuração da Vercel.
 
 ## O que ficou de fora
 
-- Recuperar/publicar o deployment na conta da Vercel e repetir as provas no domínio publicado.
-- Prints e gravações dos estados especiais, teclado, 390 px e axe nos dois temas.
+- Capturas permanentes e gravações dos fluxos autenticados, revisão completa de teclado, tema claro e relatório axe. A rodada visual já realizada no Chrome está registrada na validação.
 - PRs por frente, review cruzado, histórico de contribuições e ensaio individual: são evidências da equipe, não substituídas por esta atualização local.
 - A importação dos JSON não foi executada, pois substitui vagas compartilhadas. `npm run dados:importar` mostra o destino; o comando com `--confirmar-substituicao` só deve ser usado quando a equipe quiser essa substituição.
 - Favoritos, paginação, upload, mensagens e processo seletivo não fazem parte do escopo obrigatório atual. Anúncios antigos sobre aulas futuras foram substituídos pelos cards e pelo briefing atualizados.

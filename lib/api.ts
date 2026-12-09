@@ -80,8 +80,8 @@ export async function listarEmpresas(): Promise<Empresa[]> {
   return empresas;
 }
 
-export async function buscarEmpresa(slug: string): Promise<Empresa | undefined> {
-  return ler<Empresa>(`/empresas/${encodeURIComponent(slug)}`, "empresas");
+export async function buscarEmpresa(slug: string, semCache = false): Promise<Empresa | undefined> {
+  return ler<Empresa>(`/empresas/${encodeURIComponent(slug)}`, "empresas", semCache);
 }
 
 export async function guardarEmpresa(slug: string, empresa: Omit<Empresa, "slug">) {

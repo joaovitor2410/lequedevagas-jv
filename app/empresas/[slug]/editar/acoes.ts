@@ -12,7 +12,7 @@ import type { Estado } from "@/lib/tipos";
  * Editar o perfil da empresa (aula 05, frente 2 → aula 06 → aula 07).
  *
  * O slug NÃO vem do formulário: ele é preso à ação com .bind() no
- * componente, e chega como primeiro argumento, antes do estado. Um
+ * servidor, e chega como primeiro argumento, antes do estado. Um
  * <input type="hidden" name="slug"> seria trocável pelo DevTools.
  */
 export async function salvarEmpresa(

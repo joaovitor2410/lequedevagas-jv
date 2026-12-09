@@ -22,8 +22,11 @@ export default function RootLayout({
     // lang="pt-BR" importa: o leitor de tela usa para escolher a voz
     <html lang="pt-BR">
       <body className="min-h-screen bg-fundo text-principal antialiased">
+        <a href="#conteudo" className="sr-only rounded-lg bg-fundo p-3 text-principal focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50">
+          Pular para o conteúdo
+        </a>
         <Cabecalho />
-        <main className="mx-auto max-w-3xl px-4 py-8">{children}</main>
+        <main id="conteudo" tabIndex={-1} className="mx-auto max-w-3xl px-4 py-8">{children}</main>
         <footer className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-borda p-4 text-suave">
           <span>Leque de Vagas · 2026</span>
           {/* O rodapé ganhou links, então virou outro <nav>, com outro nome:
