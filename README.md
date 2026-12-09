@@ -12,12 +12,12 @@ Divisão informada pelos integrantes nesta revisão:
 
 | Pessoa | Frente | Responsabilidade |
 | --- | --- | --- |
-| João Victor Azevedo | 1 · Vagas | Contrato da vaga, card, detalhe, publicação, edição, exclusão e desarquivamento |
-| João Victor Azevedo | 2 · Empresas | Lista e perfil da empresa, abas e painel da empresa |
-| Abraao Nerys | 3 · Conta e candidatura | Login, cadastro, sessão, candidatura e exclusão da própria conta |
-| Abraao Nerys | 4 · Busca e números | Mural, filtros na URL, contagens, arquivamento e desistência |
+| Joao Victor Azevedo Porto | 1 · Vagas | Contrato da vaga, card, detalhe, publicação, edição, exclusão e desarquivamento |
+| Joao Victor Azevedo Porto | 2 · Empresas | Lista e perfil da empresa, abas e painel da empresa |
+| Abraão Davi Nerys Furuoso | 3 · Conta e candidatura | Login, cadastro, sessão, candidatura e exclusão da própria conta |
+| Miguel Silva dos Santos Bezerra | 4 · Busca e números | Mural, filtros na URL, contagens, arquivamento e desistência |
 
-A divisão acima é a informada pela dupla. Cada integrante precisa registrar as próprias contribuições com seu usuário do GitHub e revisar as decisões abaixo com as próprias palavras antes da defesa. O histórico não deve atribuir trabalho a quem não o realizou.
+A divisão acima é a informada pela equipe. Cada integrante precisa registrar as próprias contribuições com seu usuário do GitHub e revisar as decisões abaixo com as próprias palavras antes da defesa. O histórico não deve atribuir trabalho a quem não o realizou.
 
 ## Rodar na sua máquina
 
